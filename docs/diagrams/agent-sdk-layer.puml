@@ -1,0 +1,33 @@
+@startuml agent-sdk-layer
+!theme plain
+skinparam backgroundColor white
+skinparam componentStyle rectangle
+skinparam dpi 130
+skinparam packageBackgroundColor #f4f8ff
+skinparam componentBackgroundColor #ffffff
+skinparam ArrowColor #555555
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 15
+skinparam packageFontSize 17
+skinparam packageFontStyle bold
+skinparam nodesep 60
+skinparam ranksep 80
+skinparam padding 8
+
+title Agent + SDK Layer
+
+left to right direction
+
+package "Agent + SDK Layer" #f4f8ff {
+  [Reference Agent\n\n- Pydantic AI\n- planner + worker\n- multi-modal vision\n- mock arXiv default,\n  real arXiv feature-flagged] as Agent
+  [Bare Anthropic\nSDK Example\n\nframework-agnostic\nproof point] as Bare
+  component "agentaid SDK\n(Python + TypeScript)\n\nOTel/GenAI emitter" as Sdk
+
+  Agent --> Sdk : emit\notel/genai spans
+  Bare  --> Sdk : manual\notel/genai
+}
+
+[Server  /ingest] as Ingest
+Sdk --> Ingest : HTTP POST  {spans: [ ... ]}
+
+@enduml
